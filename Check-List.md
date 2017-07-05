@@ -58,7 +58,7 @@
                                                                                              "방안2) Jenkins pipeline을 구
                                                                                               성하여 무중단 배포 수행 자동화"
 	
-9		       "롤링 업그레이드"	  "운영중인 사이트를 중단하지않고 JDK,WAS 버전 업그레이드"    "1)현재 운영중인 앱의 
+9.		       "롤링 업그레이드"	  "운영중인 사이트를 중단하지않고 JDK,WAS 버전 업그레이드"    "1)현재 운영중인 앱의 
                                                                                                   Tomcat version을 7.x ->                                                                                               
                                                                                                   8.x로 upgrade"
                                                                                                    (cf manifest에서 수정)
@@ -68,7 +68,7 @@
                                                                                                 - 운영자 수동 조작 및 
                                                                                                Jenkins pipeline으로 자동화"
 	
-10		"A/B 테스팅"	"운영중인 사이트의 일부분을 다른버전으로 구성하여 사용자반응정보수집"	  "1)화면 일부분의 배경색 또
+10.		"A/B 테스팅"	"운영중인 사이트의 일부분을 다른버전으로 구성하여 사용자반응정보수집"	  "1)화면 일부분의 배경색 또
                                                                                                는 디자인을 변경한 B버전 배포
                                                                                                      ( 운영 중 버전은 A ) 
                                                                                                  "2)기존 애플리케이션 라이팅 
@@ -76,68 +76,97 @@
                                                                                                   "3)A버전과 B버전으로 균등
                                                                                              (round-robin)하게 서비스 제공"
 	
-11		"애플리케이션성능 모니터링"	운영 중인 애플리케이션 성능을 모니터링 	"1. 애플리케이션의 응답시간 확인
-2. 애플리케이션 컨테이너 CPU, Memory, Disk 사용량 확인
-3. 애플리케이션 관련 로그 확인"
+11.		"애플리케이션성능 모니터링"	"운영 중인 애플리케이션 성능을 모니터링" 	  "1)애플리케이션의 응답시간 확인"
+                                                                                          "2)애플리케이션 컨테이너 CPU, 
+                                                                                            Memory, Disk 사용량 확인"
+                                                                                           "3)애플리케이션 관련 로그 확인"
 	
-12		애플리케이션 Call Trace	애플리케이션간 호출 관계 추적	" ※ Spring Framework 사용 App에 한정
-1. 대상 애플리케이션에 Zipkin annotation 추가
-2. 업무 절차에 따라 애플리케이션 사용
-3. PCF Metric 화면에서 Call Trace 확인"	
+12.		"애플리케이션 Call Trace"	"애플리케이션간 호출 관계 추적"	       "※ Spring Framework사용 App에 한정"
+                                                                                           "1)대상 애플리케이션에 Zipkin 
+                                                                                              annotation 추가"
+                                                                                         "2)업무절차에 따라 애플리케이션사용"
+                                                                                          "3)PCF Metric 화면에서 
+                                                                                            Call Trace 확인"	
 
-13		"온디멘드 Backend
-Service 생성"	운영 필요에 따라 Backend 서비스 생성하여 자원을 효율적으로 관리	"1. Marketplace에서 on-demand service(Redis, Rabbit MQ, Postgresql) 선택
-2. 서비스 인스턴스 생성 작업 진행 - VM 생성 및 Package 구성
-3. 서비스 생성 완료 후 애플리케이션 Binding 및 사용"	
+13		"온디멘드 Backend Service 생성"	"운영 필요에 따라 Backend 서비스 생성하여 
+                                                 자원을 효율적으로 관리"	                   "1)Marketplace에서 on-demand 
+                                                                                    service(Redis,RabbitMQ,Postgresql)선택"
+                                                                                       "2)서비스 인스턴스 생성 작업 진행 - 
+                                                                                         VM 생성 및 Package 구성"
+                                                                                         "3)서비스 생성 완료 후 애플리케이션 
+                                                                                          Binding 및 사용"	
 
-14. "확장성"	"Auto-Scaling"	"사용량을 단계적으로 증가시키면서 운영서버가 단계적으로 확장, 축소
-"	"Case-1)
-애플리케이션 컨테이너 CPU Utilization이 80% 이상 시, 인스턴스를 최대 5개까지 증가
+14."확장성"	"Auto-Scaling"	 "사용량을 단계적으로 증가시키면서 
+                                  운영서버가 단계적으로 확장, 축소                       "Case-1)애플리케이션 컨테이너 CPU 
+                                                                                        Utilization이 80% 이상 시, 인스턴스
+                                                                                        를 최대 5개까지 증가"
+                                                                                      "Case-2)애플리케이션 컨테이너 CPU 
+                                                                                        Utilization이 10% 이하 일때 1개까지 
+                                                                                        단계적으로 축소"
+                                                                                       "Case-3)응답시간, Throughput 기반으로 
+                                                                                          Auto-scaling 룰 지정 및 테스트"	
 
-Case-2)
-애플리케이션 컨테이너 CPU Utilization이 10% 이하 일때 1개까지 단계적으로 축소
+15."가용성테스트"	 "App 인스턴스 복구"	"애플리케이션 중단시 복구시간 측정"
+                                                 Application Instance가 crash된 경우, 
+                                                즉시 새로운 Instance를 시작하여 장애복구가 
+                                                이루어 지는가?"	                           "1)애플케이션 컨테이너에 접속"
+                                                                                            "2)java process kill"
+                                                                                            "3)cf app <app-name>으로 바로 
+                                                                                              재시작하는지 확인"	
 
-Case-3)
-응답시간, Throughput 기반으로 Auto-scaling 룰 지정 및 테스트"	
+16.		 "PaaS 프로세스 장애 복구"	"* Process 모니터링 및 복구"
+                                                 Pivotal Cloud Foundry 구성 요소 VM내의 
+                                                 주요 Process가 Crash된 경우, 
+                                              10~20초 시간내에 해당 Process 장애를 감지 하고, 
+                                              10~20초 내로 복구가 이루어 지는가?"	              "1)Router VM에 접속"
+                                                                                              "2)Router Process를 강제 종료 
+                                                                                              ( kill -9 <pid> )"
+                                                                                                "3)10~20초 내에 다시 Router 
+                                                                                                process가 재실행하는지 확인"	
 
-15	가용성테스트	 App 인스턴스 복구	"애플리케이션 중단시 복구시간 측정
+17.		 "PaaS VM 장애 복구"	"Pivotal Cloud Foundry 구성 요소 VM 중 
+                                         한 개의 VM을 Shutdown 했을 때, 
+                                        1분 ~ 2분 내로 장애를 감지하고 수분내로 
+                                        해당 VM이 복구 되는가?	                                "1)Router VM에 접속"
+                                                                                                "2)Router VM 강제 Shutdown"
+                                                                                                 "3)1~2분 내에 장애 감지"
+                                                                                                4)Router VM 재생성 및 시작"	
 
-Application Instance가 crash된 경우, 즉시 새로운 Instance를 시작하여 장애 복구가 이루어 지는가?"	"1. 애플케이션 컨테이너에 접속
-2. java process kill
-3. cf app <app-name>으로 바로 재시작하는지 확인"	
+18.		"IaaS 호스트 장애 복구"	"Pivotal Cloud Foundry를 탑재하고
+                                       있는 IaaS Host Shutdown 시 정상 동작 확인	             "※ IaaS(vmware)의 Cluster HA 
+                                                                                              동작시 PCF 정상 동작 확인"	
 
-16		PaaS 프로세스 장애 복구	"* Process 모니터링 및 복구
+19.		"사용자 Session 유지"	"Redis를 Session 저장소로 구성하여 
+                                         Session 유지 확인"	                             " ※ 샘플 페이지를 통한 Redis 
+                                                                                              Session 저장소 사용 테스트"
+                                                                                            " 1)애플리케이션 인스턴스를 3개로 
+                                                                                             증가시킨다."
+                                                                                             "2)샘플 페이지는 애플리케이션 인
+                                                                                              스턴스 번호 또는 실행 환경을 식
+                                                                                              별할 수 있는 정보 출력"
+                                                                                              "3)임의의 애플리케이션 인스턴스
+                                                                                               를 강제 중단"	
 
-Pivotal Cloud Foundry 구성 요소 VM 내의 주요 Process가 Crash된 경우, 10~20초 시간내에 해당 Process 장애를 감지 하고, 10~20초 내로 복구가 이루어 지는가?"	"1. Router VM에 접속
-2. Router Process를 강제 종료 ( kill -9 <pid> )
-3. 10~20초 내에 다시 Router process가 재실행하는지 확인"	
+20.		"앱 실행 VM 장애시 서비스 지속"	"PCF Deigo Cell(앱 실행 VM)에 장애 발생시 
+                                                애플리케이션서비스는 지속되는지 확인"	 "1)애플케이션 인스턴스를 2개로 증가"
+                                                                                         "2)애플리케이션 인스턴스가 구동 중인 
+                                                                                            Diego Cell VM 확인"
+                                                                                          "3)Diego Cell VM 강제 종료"
+                                                                                         "4)애플리케이션 정상 동작 여부 확인"	
 
-17		 PaaS VM 장애 복구	Pivotal Cloud Foundry 구성 요소 VM 중 한 개의 VM을 Shutdown 했을 때, 1분 ~ 2분 내로 장애를 감지하고 수분내로 해당 VM이 복구 되는가?	"1. Router VM에 접속
-2. Router VM 강제 Shutdown
-3. 1~2분 내에 장애 감지
-4. Router VM 재생성 및 시작"	
-
-18		IaaS 호스트 장애 복구	Pivotal Cloud Foundry를 탑재하고 있는 IaaS Host Shutdown 시 정상 동작 확인	※ IaaS(vmware)의 Cluster HA 동작시 PCF 정상 동작 확인	
-
-19		사용자 Session 유지	Redis를 Session 저장소로 구성하여 Session 유지 확인	" ※ 샘플 페이지를 통한 Redis Session 저장소 사용 테스트
-1. 애플리케이션 인스턴스를 3개로 증가시킨다.
-2. 샘플 페이지는 애플리케이션 인스턴스 번호 또는 실행 환경을 식별할 수 있는 정보 출력
-3. 임의의 애플리케이션 인스턴스를 강제 중단"	
-
-20		"앱 실행 VM 장애시
-서비스 지속"	PCF Deigo Cell(앱 실행 VM)에 장애 발생시 애플리케이션 서비스는 지속되는지 확인	"1. 애플케이션 인스턴스를 2개로 증가
-2. 애플리케이션 인스턴스가 구동 중인 Diego Cell VM 확인
-3. Diego Cell VM 강제 종료
-4. 애플리케이션 정상 동작 여부 확인"	
-
-21	모니터링 및 운영지원	로그관리기능 검증	통합로그관리	통합로그 수집 및 관리기능 확인
+21."모니터링 및 운영지원"	    "로그관리기능 검증"	          "통합로그관리"	                     "통합로그 수집 및 관리기능 확인"
 	
-22		"PaaS 시스템 
-현황 모니터링"	PCF를 구성하는 VM의 시스템 모니터링 대시보드	
+22		          "PaaS 시스템 현황 모니터링"	  "PCF를 구성하는 VM의 시스템 모니터링 대시보드"	
 	
-23		PaaS 시스템 확장	PaaS 시스템 증설이 필요한 경우 VM 생성 부터 시스템 구성까지 자동화 구성 지원	"앱 실행 VM 추가
-1. Ops manager 접속
-2. Elastic Runtime의 Resource config에서 Diego Cell VM 개수 1개 증가
-3. 적용"	"PaaS 시스템 확장을 위해 운영자가 수동으로 VM을 만들고 Agent 설치가 필요 없음.
-IaaS(vmware) 자원 부족시에는 신규 장비 입고 또는 유휴장비를 Vmware cluster에 추가하여 용량 증설"
+23		"PaaS 시스템 확장"	"PaaS 시스템 증설이 필요한 경우 VM 
+                                         생성 부터 시스템 구성까지 자동화 구성 지원"	            "앱 실행 VM 추가"
+                                                                                                   "1)Ops manager 접속"
+                                                                                                   "2)Elastic Runtime의 
+                                                                                                     Resource config에서 
+                                                                                               Diego Cell VM 개수 1개 증가"
+                                                                                                    "3) 적용"	
+
+====================아래 내용은 "PaaS 시스템 확장" 내용의 비고 내용=========================
+"PaaS 시스템 확장을 위해 운영자가 수동으로 VM을 만들고 Agent 설치가 필요 없음."
+"IaaS(vmware) 자원 부족시에는 신규 장비 입고 또는 유휴장비를 Vmware cluster에 추가하여 용량 증설"
 
