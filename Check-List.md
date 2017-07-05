@@ -1,14 +1,18 @@
-	분류	유형	주요 내용	수행 단계	비고
-1	"MES Replatform 검증"	기능검증	MES 시스템이 PCF PaaS상에서 정상 동작여부 확인	" ※ 대상 업무 협의 후 결정
-  - 업무 프로세스 1~2개 선정"	
-2		성능검증	MES 시스템 PCF PaaS상에서 성능 측정	"1. 성능 테스트 도구 설치 및 구성 (jmeter, ngrinder 등)
-  - 부하 발생기 개수
-2. 성능 테스트 목표 설정
-   - 기존 시스템과 비교 또는 목표 TPS 설정
-3. 테스트 수행"	
-3	"애플리케이션 개발 지원"	개발공간 생성	개발자가 애플리케이션을 배포할 수 있는 개발 공간을 할당	"1. App Manager에서 조직과 공간을 생성
-2. App Manager에서 개발자 e-mail로 초청 이메일 전송
-   ( SMTP 구성 불가시, 관리자가 command line 으로 처리 )"	
+	분류	           유형	                  주요 내용	                           수행 단계	              비고
+
+
+1 "MES Replatform 검증"	 "기능검증"  "MES 시스템이 PCF PaaS상에서 정상동작여부확인"	"※ 대상 업무 협의 후 결정" 
+                                                                                         - 업무 프로세스 1~2개 선정	
+2		        "성능검증"  "MES 시스템 PCF PaaS상에서 성능측정"	"1. 성능테스트 도구설치및구성(jmeter, ngrinder등)"
+                                                                            - 부하 발생기 개수
+                                                                         "2. 성능 테스트 목표 설정"
+                                                                           - 기존 시스템과 비교 또는 목표 TPS 설정
+                                                                         "3. 테스트 수행"	
+3"애플리케이션 개발 지원"	 "개발공간 생성"	"개발자가 애플리케이션을 배포할수있는 개발공간을 할당"  "1. App Manager에서 조직과 
+                                                                                               공간을 생성"
+                                                                                            "2. App Manager에서 개발자 e-
+                                                                                               mail로 초청 이메일 전송
+                                                                     ( SMTP 구성 불가시, 관리자가 command line 으로 처리 )	
 4		Marketpalce를 통한 Backend Service 생성	개발에 필요한 Database, IMDG, Message Queue 를 Marketplace에서 선택하여 생성 및 사용	"1. App Manager에 접속하여 Market Place 메뉴를 선택
 2. MySQL, Redis, Rabbit MQ 중 필요 서비스 선택
 3. 서비스 생성 및 Application에 Binding
