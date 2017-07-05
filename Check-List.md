@@ -2,25 +2,40 @@
 
 
 1 "MES Replatform 검증"	 "기능검증"  "MES 시스템이 PCF PaaS상에서 정상동작여부확인"	"※ 대상 업무 협의 후 결정" 
-                                                                                         - 업무 프로세스 1~2개 선정	
-2		        "성능검증"  "MES 시스템 PCF PaaS상에서 성능측정"	"1. 성능테스트 도구설치및구성(jmeter, ngrinder등)"
-                                                                            - 부하 발생기 개수
-                                                                         "2. 성능 테스트 목표 설정"
-                                                                           - 기존 시스템과 비교 또는 목표 TPS 설정
-                                                                         "3. 테스트 수행"	
-3"애플리케이션 개발 지원"	 "개발공간 생성"	"개발자가 애플리케이션을 배포할수있는 개발공간을 할당"  "1. App Manager에서 조직과 
+                                                                                         - 업무 프로세스 1~2개 선정
+	
+2		        "성능검증"  "MES 시스템 PCF PaaS상에서 성능측정"	    "1.성능테스트 도구설치및구성(jmeter, ngrinder등)"
+                                                                               - 부하 발생기 개수
+                                                                             "2.성능 테스트 목표 설정"
+                                                                               - 기존 시스템과 비교 또는 목표 TPS 설정
+                                                                              "3.테스트 수행"	
+
+3"애플리케이션 개발 지원"	 "개발공간 생성"	"개발자가 애플리케이션을 배포할수있는 개발공간을 할당"  "1.App Manager에서 조직과 
                                                                                                공간을 생성"
-                                                                                            "2. App Manager에서 개발자 e-
+                                                                                            "2.App Manager에서 개발자 e-
                                                                                                mail로 초청 이메일 전송
-                                                                     ( SMTP 구성 불가시, 관리자가 command line 으로 처리 )	
-4		Marketpalce를 통한 Backend Service 생성	개발에 필요한 Database, IMDG, Message Queue 를 Marketplace에서 선택하여 생성 및 사용	"1. App Manager에 접속하여 Market Place 메뉴를 선택
-2. MySQL, Redis, Rabbit MQ 중 필요 서비스 선택
-3. 서비스 생성 및 Application에 Binding
-4. (Optional) Spring Boot로 개발된 App은 Auto configuraiton을 사용하여 Code 수정없이 Restaging 및 Restart로 반영"	
-5		개발자 배포	개발자 IDE 환경을 통해 개발환경에 애플리케이션 배포	"1. IDE(Eclipse, STS, IntellJ, Visual Studio)에 cf plug-in 설치
-2. Git Repository에서 개발 Project pull( 개별 branch 생성 )
-3. Build후 PCF에 IDE에서 직접배포
-4. 배포 후 애플리케이션 테스트"	
+                                                                     ( SMTP 구성 불가시, 관리자가 command line 으로 처리 )
+	
+4		"Marketpalce를통한 Backend Service생성"	"개발에 필요한 Database, IMDG, 
+                                                         Message Queue를 Marketplace에서 
+                                                         선택하여 생성 및 사용"	             "1.App Manager에 접속하여 
+                                                                                              Market Place 메뉴를 선택"
+                                                                                             "2.MySQL, Redis, Rabbit MQ 중 
+                                                                                                      필요 서비스 선택
+                                                                                             "3.서비스 생성 및 
+                                                                                                 Application에 Binding"
+                                                                                          "4.(Optional) Spring Boot로 개 
+                                                                                            된 App은 Auto configuraiton을 
+                                                                                            사용하여 Code 수정없이 Restaging 
+                                                                                             및 Restart로 반영"
+	
+5		"개발자 배포"	"개발자 IDE 환경을 통해 개발환경에 애플리케이션 배포"	  "1.IDE(Eclipse, STS, IntellJ, 
+                                                                                          Visual Studio)에 cf plug-in 설치"
+                                                                                          "2. Git Repository에서 개발 
+                                                                                           Project pull(개별 branch 생성)"
+                                                                                          "3.Build후 PCF에 IDE에서 직접배포"
+                                                                                           "4. 배포 후 애플리케이션 테스트"
+	
 6		스테이징 배포	개발 완료 후 스테이징 환경으로 애플리케이션 배포	"1. 개별 git branch에서 code를 staging branch에 merge
 2. git webhook을 통한 jenkins pipeline 호출
 3. jenkins pipeline에서 build 작업 수행 및 PCF Staging 공간에 배포
